@@ -148,8 +148,10 @@ function count() {
 }
 count();
 
-$('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText('tech.mohammedtarek@gmail.com'); $('copy').textContent = 'Copied'; }
-  catch { $('copy').textContent = "Couldn't copy"; }
-  setTimeout(() => { $('copy').textContent = 'Copy email'; }, 2000);
-};
+document.querySelectorAll('[data-copy]').forEach((b) => {
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Failed'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  };
+});
